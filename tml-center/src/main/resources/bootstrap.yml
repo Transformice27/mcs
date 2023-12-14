@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: user-consumer
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848 # 配置nacos地址，如果nacos地址为默认地址则可以不配置
+      config:
+        server-addr: 127.0.0.1:8848
+        file-extension: yml
+        refresh-enabled: true  #是否动态刷新
