@@ -1,5 +1,7 @@
 package com.tomuli.modules.admin.biz;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.tomuli.common.biz.BaseBiz;
 import com.tomuli.modules.admin.entity.User;
 import com.tomuli.modules.admin.mapper.UserMapper;
 import com.tomuli.modules.admin.util.Sha256PasswordEncoder;
@@ -13,7 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @create 2017-06-08 16:23
  */
 @Service
-@Transactional(rollbackFor = Exception.class)
+//@Transactional(rollbackFor = Exception.class)
 public class UserBiz extends BaseBiz<UserMapper, User> {
 
     private Sha256PasswordEncoder encoder = new Sha256PasswordEncoder();
@@ -38,7 +40,9 @@ public class UserBiz extends BaseBiz<UserMapper, User> {
     public User getUserByUsername(String username){
         User user = new User();
         user.setUsername(username);
-        return mapper.selectOne(user);
+        QueryWrapper<User> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("username", username);
+        return mapper.selectOne(queryWrapper);
     }
 
 

@@ -1,29 +1,29 @@
 package com.tomuli.modules.admin.entity;
 
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 
-import javax.persistence.Column;
-import javax.persistence.Id;
-import javax.persistence.Table;
 import java.util.Date;
 
-@Table(name = "base_user")
 @Data
+@TableName(value = "base_user")
 public class User {
 
-    @Id
+    @TableId
     private Integer id;
 
-    private String userName;
+    private String username;
 
     private String email;
 
     private String password;
 
-    @Column(name = "crt_time")
+    @TableField(value = "crt_time")
     private Date crtTime;
 
-    @Column(name = "upd_time")
+    @TableField(value = "upd_time")
     private Date updTime;
 
 

@@ -1,8 +1,8 @@
 package com.tomuli.modules.admin.mapper;
 
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.tomuli.modules.admin.entity.User;
-import tk.mybatis.mapper.common.Mapper;
 
-public interface UserMapper extends Mapper<User> {
+public interface UserMapper extends BaseMapper<User> {
 
 }
