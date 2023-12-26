@@ -13,7 +13,6 @@
         <module>tml-api</module>
         <module>tml-modules</module>
         <module>tml-dev-base</module>
-        <module>tml-dev-base/tml-common</module>
     </modules>
 
     <parent>

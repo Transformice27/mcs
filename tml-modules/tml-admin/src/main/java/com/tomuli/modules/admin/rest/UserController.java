@@ -14,16 +14,15 @@ import javax.swing.text.html.parser.Entity;
 
 @RestController
 @RequestMapping("api/user")
-public class UserController extends BaseController<UserBiz, User> {  //继承父类基本控制器
+public class UserController extends BaseController<UserBiz, User> {  //继承父类基本控制器/v1
 
-    @PostMapping()
+    @PostMapping("/v1")
     private ResponseEntity<?> addUser(User addUserInfo) {
         if (super.baseBiz.getUserByUsername(addUserInfo.getUsername()) != null) {
-            System.out.print("exists");
-            return ResponseEntity.ok().body(new String("存在"));
+            return ResponseEntity.ok().body(new String("用户名已存在"));
         } else {
-            System.out.print("not exists");
-            return ResponseEntity.ok().body(new String("不存在"));
+            super.baseBiz.insertSelective(addUserInfo);
+            return ResponseEntity.ok().body(new String("添加成功"));
         }
     }
 

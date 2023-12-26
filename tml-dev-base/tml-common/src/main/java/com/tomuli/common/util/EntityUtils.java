@@ -1,6 +1,6 @@
 package com.tomuli.common.util;
 
-import com.github.wxiaoqi.security.common.context.BaseContextHandler;
+import com.tomuli.common.context.BaseContextHandler;
 import org.apache.commons.lang.StringUtils;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
@@ -56,12 +56,12 @@ public class EntityUtils {
 		}
 
 		// 默认属性
-		String[] fields = {"crtName","crtUser","crtHost","crtTime"};
+		String[] fields = {"crtName","crtUser","crtTime"};
 		Field field = ReflectionUtils.getAccessibleField(entity, "crtTime");
 		// 默认值
 		Object [] value = null;
 		if(field!=null&&field.getType().equals(Date.class)){
-			value = new Object []{name,id,hostIp,new Date()};
+			value = new Object []{name,id,new Date()};
 		}
 		// 填充默认属性值
 		setDefaultValues(entity, fields, value);
@@ -75,11 +75,11 @@ public class EntityUtils {
 	 */
 	public static <T> void setUpdatedInfo(T entity){
 		HttpServletRequest request = ((ServletRequestAttributes)RequestContextHolder.getRequestAttributes()).getRequest();
-		String hostIp = "";
+//		String hostIp = "";
 		String name = "";
 		String id = "";
 		if(request!=null) {
-			hostIp = StringUtils.defaultIfBlank(request.getHeader("userHost"), ClientUtil.getClientIp(request));
+//			hostIp = StringUtils.defaultIfBlank(request.getHeader("userHost"), ClientUtil.getClientIp(request));
 			name = StringUtils.trimToEmpty(request.getHeader("userName"));
 			name = URLDecoder.decode(name);
 			id = StringUtils.trimToEmpty(request.getHeader("userId"));
@@ -93,11 +93,11 @@ public class EntityUtils {
 		}
 
 		// 默认属性
-		String[] fields = {"updName","updUser","updHost","updTime"};
+		String[] fields = {"updName","updUser","updTime"};
 		Field field = ReflectionUtils.getAccessibleField(entity, "updTime");
 		Object [] value = null;
 		if(field!=null&&field.getType().equals(Date.class)){
-			value = new Object []{name,id,hostIp,new Date()};
+			value = new Object []{name,id,new Date()};
 		}
 		// 填充默认属性值
 		setDefaultValues(entity, fields, value);

@@ -27,10 +27,10 @@ public class UserBiz extends BaseBiz<UserMapper, User> {
         super.insertSelective(entity);
     }
 
-    @Override
-    public void updateSelectiveById(User entity) {
-        super.updateSelectiveById(entity);
-    }
+//    @Override
+//    public void updateSelectiveById(User entity) {
+//        super.updateSelectiveById(entity);
+//    }
 
     /**
      * 根据用户名获取用户信息
